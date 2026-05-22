@@ -1,10 +1,4 @@
-# Hydrological Experiments
-
-## Student Information
-
-- Name: Ruth Ndiili Kalola
-- Student Number: 3125999092
-- Institution: Xi'an Jiaotong University
+#  Hydrological Experiments
 
 A collection of four practical hydrological engineering experiments submitted for a master's-level course. Each experiment demonstrates real-world hydrological modeling, monitoring, and optimization using Python-based tools and scientific computing libraries.
 
@@ -344,7 +338,7 @@ python generate_dem.py
 
 ## AI-Assisted Development Reflection
 
-This repository was developed with the assistance of OpenCode, an AI-powered coding assistant. The collaboration followed a structured workflow:
+This repository was developed with the assistance of Open Code, an AI-powered coding assistant. The collaboration followed a structured workflow:
 
 **AI Strengths:**
 - Rapid generation of boilerplate code and project scaffolding
