@@ -1,0 +1,6 @@
+# Rainfall Alert Log
+# Each line: timestamp | city | rainfall | alert level | message
+# Lines prefixed with # are comments.
+2026-05-22 09:56:22 | Beijing | Rainfall: 25.0 mm/h | Heavy Rain Alert | Validation test entry.
+2026-05-18 18:53:37 | Shanghai | Rainfall: 22.5 mm/h | Heavy Rain Alert | Heavy rainfall detected.
+2026-05-22 12:24:59 | Beijing | Rainfall: 25.0 mm/h | Heavy Rain Alert | Validation test entry.

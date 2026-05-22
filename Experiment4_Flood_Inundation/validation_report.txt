@@ -1,0 +1,32 @@
+
+=================================================================
+  Experiment 4: Flood Inundation Analysis (DEM-Based)
+  VALIDATION REPORT
+=================================================================
+  DEM shape        : 100 x 100
+  Min DEM elevation: 30.01 m
+  Max DEM elevation: 79.62 m
+  Flooded at 40 m  : 3.07%
+  Flooded at 50 m  : 28.86%
+  Water-level range: 40.0 m - 50.0 m
+  Number of levels : 21
+-----------------------------------------------------------------
+  [PASS]  Flooded percentage 0%-100%
+         PASS - All 21 levels within [0, 100]
+  [PASS]  Monotonic increase in flooded area
+         PASS - Flooded area increases monotonically
+  [PASS]  Inundation depth non-negative
+         PASS - No negative depths
+  [PASS]  Non-flooded cells depth = 0
+         PASS - Depth is zero for all non-flooded cells
+  [PASS]  Water below min DEM -> 0% flooded
+         PASS - At 25.0 m (< min DEM 30.0 m): 0.00%
+  [PASS]  Water above max DEM -> 100% flooded
+         PASS - At 84.6 m (> max DEM 79.6 m): 100.00%
+  [PASS]  Max inundation depth is reasonable
+         PASS - Max depth 19.99 m <= theoretical max 19.99 m
+  [PASS]  Flood extent 50 m > flood extent 40 m
+         PASS - 28.86% > 3.07%
+-----------------------------------------------------------------
+  ALL CHECKS PASSED
+=================================================================

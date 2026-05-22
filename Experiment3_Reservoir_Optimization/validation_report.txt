@@ -1,0 +1,206 @@
+============================================================================
+  VALIDATION REPORT
+  Experiment 3: Reservoir Dispatch Optimization
+============================================================================
+
+  ----------------------------------------
+  >>>  OVERALL:  P A S S  <<<
+  ----------------------------------------
+
+  Problem Parameters
+  --------------------------------------------
+    Initial Storage:             500,000.0  m3
+    Minimum Storage:             100,000.0  m3
+    Maximum Storage:           1,000,000.0  m3
+    Ecological Min Release:           10.0  m3/s
+    Max Release Capacity:            100.0  m3/s
+
+  Validation Tolerances
+  --------------------------------------------
+    Storage bound:                 1e-03  m3
+    Flow rate:                     1e-03  m3/s
+    Mass balance:                  1e-06  m3
+    Revenue:                       1e-03  $
+
+============================================================================
+  SECTION 1 : VALIDATION SUMMARY
+============================================================================
+
+  Check                             Result     Detail
+  ----------------------------------------------------------
+  Storage bounds                      PASS         0 violation(s), max dev 0.0000 m3
+  Ecological release                  PASS         0 violation(s), max shortfall 0.0000 m3/s
+  Maximum release                     PASS         Limit: 100.0 m3/s
+  Mass balance                        PASS         Error: 1.164153e-10 m3  (tol: 1e-06)
+  Revenue consistency                 PASS         Error: $1.455192e-11  (tol: $1e-03)
+  ----------------------------------------------------------
+  OVERALL                             PASS
+
+============================================================================
+  SECTION 2 : STORAGE CONSTRAINT VERIFICATION
+============================================================================
+
+  Limits:  S_MIN = 100,000 m3   |   S_MAX = 1,000,000 m3
+  Tolerance: 1e-03 m3
+
+  --------------------------------------------------------------------------------
+  Day    Inflow     Release    Storage     Status    Margin to    Bound
+         (m3/s)     (m3/s)     (m3)                  nearest
+                                                      bound (m3)
+  --------------------------------------------------------------------------------
+    1      15.00    10.0000    931,997.3         OK    68002.7    ---
+    2      12.00    11.2130    999,996.7         OK        3.3    ---
+    3      10.00    10.0000    999,994.6         OK        5.4    ---
+    4       8.00    10.0000    827,192.9         OK   172807.1    ---
+    5      12.00    10.0000    999,991.6         OK        8.4    ---
+    6      15.00    14.9999    999,999.1         OK        0.9    ---
+    7      18.00    28.4163    100,031.5         OK       31.5    ---
+  --------------------------------------------------------------------------------
+  Violations: 0
+  Max deviation: 0.0000 m3  (largest exceedance of S_MIN or S_MAX)
+  Final storage: 100,031.5 m3
+  Result:   PASS
+
+============================================================================
+  SECTION 3 : ECOLOGICAL RELEASE VERIFICATION
+============================================================================
+
+  Minimum ecological flow: 10.0 m3/s
+  Tolerance: 1e-03 m3/s
+
+  ----------------------------------------------------------
+  Day    Release     Requirement  Status    Shortfall   Eco Met?
+         (m3/s)      (m3/s)                 (m3/s)
+  ----------------------------------------------------------
+    1     10.0000        10.0           OK     0.0000    YES
+    2     11.2130        10.0           OK     0.0000    YES
+    3     10.0000        10.0           OK     0.0000    YES
+    4     10.0000        10.0           OK     0.0000    YES
+    5     10.0000        10.0           OK     0.0000    YES
+    6     14.9999        10.0           OK     0.0000    YES
+    7     28.4163        10.0           OK     0.0000    YES
+  ----------------------------------------------------------
+  Violations: 0
+  Max shortfall: 0.0000 m3/s  (largest deficit below Q_ECO_MIN)
+  Result:   PASS
+
+============================================================================
+  SECTION 4 : MASS BALANCE VERIFICATION
+============================================================================
+
+  Continuity equation:  S_final = S_0 + sum(I * dt) - sum(R * dt)
+
+  ------------------------------------------------------
+  Component              Volume (m3)        Flow (m3/s)
+  ------------------------------------------------------
+  Initial Storage             500,000.0           --
+  Total Inflow              7,776,000.0       90.00
+  Total Release             8,175,968.5     94.6293
+  Net Change                -399,968.5
+  Expected Final              100,031.5           --
+  Computed Final              100,031.5           --
+  ------------------------------------------------------
+  Mass Balance Error       1.164153e-10
+
+  Tolerance:                      1e-06  m3
+  Result:                  PASS
+
+============================================================================
+  SECTION 5 : REVENUE VERIFICATION
+============================================================================
+
+  Revenue = sum( price * eta * rho * g * head * release / 1000 * 24 )
+
+  ------------------------------------------------------------------
+  Day    Head      Release    Power       Energy      Price     Revenue
+         (m)       (m3/s)     (kW)        (kWh)      ($/kWh)     ($)
+  ------------------------------------------------------------------
+    1     27.78    10.0000    2316.26    55590.18      0.08    4447.21
+    2     46.98    11.2130    4392.38   105417.13      0.08    8433.37
+    3     50.00    10.0000    4169.25   100061.94      0.08    8004.96
+    4     50.00    10.0000    4169.24   100061.72      0.08    8004.94
+    5     42.32    10.0000    3528.83    84691.97      0.10    8469.20
+    6     50.00    14.9999    6253.79   150091.01      0.12   18010.92
+    7     50.00    28.4163   11847.45   284338.87      0.10   28433.89
+  ------------------------------------------------------------------
+  Total                                               $  83,804.48
+
+  Reported Revenue:    $83,804.48
+  Verified Revenue:    $83,804.48
+  Revenue Error:       $1.455192e-11
+  Tolerance:           $1e-03
+  Result:                PASS
+
+============================================================================
+  SECTION 6 : FINAL FEASIBILITY CONCLUSION
+============================================================================
+
+  ########################################################################
+  #
+  #    STATUS:  FEASIBLE
+  #
+  #    All validation checks passed.
+  #
+  ########################################################################
+  Check Summary
+  ----------------------------------------
+    Storage bounds                     PASS
+    Ecological release                 PASS
+    Maximum release                    PASS
+    Mass balance (continuity)          PASS
+    Revenue consistency                PASS
+  ----------------------------------------
+    VIOLATIONS:              0
+    MAX STORAGE DEVIATION:   0.0000 m3
+    MAX MASS BALANCE ERROR:  1.164153e-10 m3
+    MAX ECO SHORTFALL:       0.0000 m3/s
+    REVENUE ERROR:           $1.455192e-11
+
+============================================================================
+  SECTION 7 : PARETO TRADEOFF ANALYSIS
+============================================================================
+
+  The Pareto frontier (tradeoff_analysis.png) quantifies the
+  relationship between ecological protection and revenue:
+
+    * Higher minimum ecological release requirements reduce
+      operational flexibility (less water can be stored for
+      high-price periods), lowering total revenue.
+
+    * The feasible ecological release range is limited
+      (approximately 2-12 m3/s with this inflow forecast).
+      At values above 12 m3/s, the problem is infeasible:
+      the inflows during the drought period (days 3-4,
+      dropping to 8 m3/s) are insufficient to simultaneously
+      satisfy the ecological release, storage bounds, and
+      mass balance. The reservoir would be drained below
+      the minimum storage of 100,000 m3.
+
+    * The selected Q_ECO_MIN = 10 m3/s is well within the
+      feasible region, balancing ecological protection with
+      revenue maximization.
+
+============================================================================
+  NOTE ON EXPECTED vs. ACHIEVED REVENUE
+============================================================================
+
+  The experiment guide gives a sample expected revenue of approximately
+  $45,000. This is a reference value, not a required target. This project
+  achieves $83,804.48 because:
+
+  1. The optimizer stores water during low-price days (1-4 at $0.08/kWh),
+     raising storage toward the maximum and increasing hydraulic head.
+  2. Higher head increases power output for the same release
+     (P = eta*rho*g*H*R).
+  3. On high-price days 6 ($0.12/kWh) and 7 ($0.10/kWh), the stored
+     water is released at high head, producing substantially more
+     revenue.
+  4. All constraints (storage bounds, ecological release, mass balance)
+     are satisfied with zero violations, confirming the solution is
+     valid.
+
+  The difference is expected: different optimization formulations,
+  solver configurations, and head-storage coupling assumptions can
+  produce different numerical results while remaining feasible.
+
+============================================================================

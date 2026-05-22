@@ -1,0 +1,22 @@
+# =============================================================================
+#  Experiment 3: Reservoir Dispatch Optimization
+#  Python Package Requirements (Pinned for Reproducibility)
+#  Developed by Ruth Ndiili Kalola -- Student Number: 3125999092
+# =============================================================================
+#
+# Tested environment:
+#   Python 3.12.x  |  pip install -r requirements.txt
+#
+# To reproduce the exact environment:
+#   python -m venv .venv
+#   .venv\Scripts\activate      # Windows
+#   source .venv/bin/activate   # macOS / Linux
+#   pip install --upgrade pip
+#   pip install -r requirements.txt
+#
+# =============================================================================
+
+numpy==1.26.4
+scipy==1.11.4
+pandas==2.2.2
+matplotlib==3.8.4
