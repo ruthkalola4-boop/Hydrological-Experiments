@@ -336,26 +336,6 @@ python generate_dem.py
 | Experiment 4 | Water above maximum DEM gives 100% flooded | PASS |
 | Experiment 4 | Flood percentage range is between 0% and 100% | PASS |
 
-## AI-Assisted Development Reflection
-
-This repository was developed with the assistance of Open Code, an AI-powered coding assistant. The collaboration followed a structured workflow:
-
-**AI Strengths:**
-- Rapid generation of boilerplate code and project scaffolding
-- Efficient implementation of standard algorithms and data-processing pipelines
-- Consistent code structure and documentation formatting
-- Quick iteration on visualization and dashboard components
-- Automated test case generation for boundary conditions
-
-**Human Responsibilities:**
-- Problem formulation and experiment design
-- Scientific validation of all outputs against physical principles
-- Debugging and correcting errors introduced by AI-generated code
-- Fine-tuning optimization parameters and constraints
-- Cross-file consistency verification and auditing
-- Final submission review and quality assurance
-
-AI-generated code occasionally introduced subtle errors in boundary condition handling, constraint logic, and numerical precision that required human correction. Each experiment was manually validated for physical reasonableness, ensuring that outputs respect hydrological principles and engineering constraints. The experiments demonstrate a responsible and effective use of AI-assisted software engineering where the AI serves as an accelerator while the human retains full scientific oversight.
 
 ## Final Submission Note
 
@@ -369,3 +349,6 @@ All four experiments were validated before submission. Each experiment folder co
 - Submission checklists (`submission_checklist.md`)
 
 No API keys are hardcoded in the source code. All experiments are organized on GitHub for reproducibility, transparency, and ease of review.
+
+
+Author:  Ruth Ndiili Kalola  ID no:  3125999092   Xi'an Jiaotong University
